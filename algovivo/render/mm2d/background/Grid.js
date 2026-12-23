@@ -1,12 +1,6 @@
-function makeGridData(args = {}) {
-  const cellSize = (args.cellSize == null) ? 1 : args.cellSize;
-  const innerDivs = (args.innerCells == null) ? 3 : args.innerCells;
-  const rows = (args.rows == null) ? 3 : args.rows;
-  const cols = (args.cols == null) ? 4 : args.cols;
-  const x0 = (args.x0 == null) ? -2 : args.x0;
-  const y0 = (args.y0 == null) ? 0 : args.y0;
-  const primaryLineWidth = (args.primaryLineWidth == null) ? 0.022 : args.primaryLineWidth;
-  const secondaryLineWidth = (args.secondaryLineWidth == null) ? 0.008 : args.secondaryLineWidth;
+function makeGridData(args) {
+  const { cellSize, rows, cols, x0, y0, primaryLineWidth, secondaryLineWidth } = args;
+  const innerDivs = args.innerCells;
 
   const x = [];
   const lineIndices = [];
@@ -84,14 +78,14 @@ export default class Grid {
   }
 
   set(args = {}) {
-    const cellSize = (args.cellSize == null) ? 1 : args.cellSize;
-    const innerCells = (args.innerCells == null) ? 3 : args.innerCells;
-    const rows = (args.rows == null) ? 3 : args.rows;
-    const cols = (args.cols == null) ? 4 : args.cols;
-    const x0 = (args.x0 == null) ? -2 : args.x0;
-    const y0 = (args.y0 == null) ? 0 : args.y0;
-    const primaryLineWidth = (args.primaryLineWidth == null) ? 0.03 : args.primaryLineWidth;
-    const secondaryLineWidth = (args.secondaryLineWidth == null) ? 0.008 : args.secondaryLineWidth;
+    const cellSize = this.cellSize = args.cellSize ?? this.cellSize ?? 1;
+    const innerCells = this.innerCells = args.innerCells ?? this.innerCells ?? 3;
+    const rows = this.rows = args.rows ?? this.rows ?? 3;
+    const cols = this.cols = args.cols ?? this.cols ?? 4;
+    const x0 = this.x0 = args.x0 ?? this.x0 ?? -2;
+    const y0 = this.y0 = args.y0 ?? this.y0 ?? 0;
+    const primaryLineWidth = this.primaryLineWidth = args.primaryLineWidth ?? this.primaryLineWidth ?? 0.03;
+    const secondaryLineWidth = this.secondaryLineWidth = args.secondaryLineWidth ?? this.secondaryLineWidth ?? 0.008;
 
     const mesh = this.mesh;
 
