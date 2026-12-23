@@ -67,11 +67,7 @@ export default class Tracker {
       x0: x0,
       y0: y0,
       rows: rows,
-      cols: cols,
-
-      innerCells: grid.innerCells,
-      primaryLineWidth: grid.primaryLineWidth,
-      secondaryLineWidth: grid.secondaryLineWidth
+      cols: cols
     });
 
     floor.mesh.pos = [

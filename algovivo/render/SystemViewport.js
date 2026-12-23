@@ -94,9 +94,6 @@ export default class SystemViewport {
       color2: backgroundOuterColor
     });
 
-    const gridInnerCells = style.grid.innerCells;
-    const gridPrimaryLineWidth = style.grid.primaryLineWidth;
-    const gridSecondaryLineWidth = style.grid.secondaryLineWidth;
     const grid = this.grid = new mm2d.background.Grid({
       scene: scene,
       x0: -3,
@@ -104,17 +101,11 @@ export default class SystemViewport {
       rows: 4,
       cols: 10,
 
-      innerCells: gridInnerCells,
-      primaryLineWidth: gridPrimaryLineWidth,
-      secondaryLineWidth: gridSecondaryLineWidth,
+      innerCells: style.grid.innerCells,
+      primaryLineWidth: style.grid.primaryLineWidth,
+      secondaryLineWidth: style.grid.secondaryLineWidth,
       color: gridColor
     });
-
-    // TODO this should not be necessary if grid.set used previously assigned attributes
-    grid.innerCells = gridInnerCells;
-    grid.primaryLineWidth = gridPrimaryLineWidth;
-    grid.secondaryLineWidth = gridSecondaryLineWidth;
-    // grid.color = gridColor;
 
     const floor = this.floor = new Floor({
       scene: scene,
